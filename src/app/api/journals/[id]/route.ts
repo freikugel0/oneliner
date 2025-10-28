@@ -8,8 +8,9 @@ import z from "zod";
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } },
+  ctx: RouteContext<"/api/journals/[id]">,
 ) {
+  const params = await ctx.params;
   const session = await auth();
 
   const parsedParams = idParamSchema.safeParse(params);
@@ -57,8 +58,9 @@ export async function PUT(
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { id: string } },
+  ctx: RouteContext<"/api/journals/[id]">,
 ) {
+  const params = await ctx.params;
   const session = await auth();
 
   const parsedParams = idParamSchema.safeParse(params);
